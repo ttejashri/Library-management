@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f1ea;
+            max-width: 500px;
+            margin : 30px auto;
+            padding : 0 16px;
+        }
+        h1{
+            text-align: center;
+            color: #5a3e2b;
+        }
+        input , button{
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1 px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button{
+            background: #5a3e2b;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover{
+            background: #7a563c;
+        }
+        ul{
+            list-style: none;
+            padding: 0;
+        }
+        li{
+            background: white;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-left: 5px solid #5a3e2b;
+            border-radius: 6px;
+        }
+    </style>
+    <h1>My Libraray</h1>
+    <input id="tittle" placeholder ="Book tittle">
+    <input id="author" placeholder ="Author">
+    <button onclick = "addBook()">Add</button>
+    <ul id="list"></ul>
+    
+    <script>
+        let books = JSON.parse(localStorage.getItem('books')) || [];
+        
+        function showBooks(){
+            const list = document.getElementById('list');
+            list.innerHTML = '';
+            books.forEach(book => {
+                const li = document.createElement('li');
+                li.textContent = book.tittle + 'by' + book.author;
+                list.appendChild(li);
+            }); 
+        }
+        function addBook() {
+            const tittle = document.getElementById('tittle').value;
+            const author = document.getElementById('author').value;
+            if (!tittle || !author) return alert ('Fill both fields');
+            books.push({ tittle, author});
+            localStorage.setItem('books',JSON.stringify(books));
+            showBooks();
+        }
+        showBooks();
+
+        </script>
+</body>
+</html>
